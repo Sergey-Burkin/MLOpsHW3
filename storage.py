@@ -26,14 +26,16 @@ def init():
         db.execute("""CREATE TABLE IF NOT EXISTS memories (
             id uuid PRIMARY KEY, owner text, name text, value text, version integer, deleted boolean,
             UNIQUE(owner,name))""")
+        db.execute("""ALTER TABLE memories ADD COLUMN IF NOT EXISTS
+                      changed_at timestamptz NOT NULL DEFAULT now()""")
         db.execute("UPDATE turns SET state='interrupted' WHERE state='running'")
 
 
 def save_memory(index, owner, name, value):
     with connect() as db:
-        row = db.execute("""INSERT INTO memories VALUES (%s,%s,%s,%s,1,%s)
+        row = db.execute("""INSERT INTO memories (id,owner,name,value,version,deleted) VALUES (%s,%s,%s,%s,1,%s)
             ON CONFLICT(owner,name) DO UPDATE SET value=excluded.value, version=memories.version+1,
-            deleted=excluded.deleted RETURNING *""", (uuid4(), owner, name, value, value is None)).fetchone()
+            deleted=excluded.deleted, changed_at=now() RETURNING *""", (uuid4(), owner, name, value, value is None)).fetchone()
         if value is not None:
             upsert_memory(index, row)
     return row

@@ -6,5 +6,6 @@
   "parallel": 2,
   "max_tools": 4,
   "baseline": {"top_k": 3},
-  "candidate": {"top_k": 2}
+  "candidate": {"top_k": 2},
+  "grounded": {"top_k": 3, "check_plan": true}
 }

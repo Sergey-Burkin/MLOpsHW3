@@ -6,6 +6,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, TypeAdapter, ValidationError
 from qdrant_client.http.exceptions import ApiException
 
+from contracts import validate_result
 from knowledge import search_knowledge
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)]
@@ -62,7 +63,7 @@ def execute(command, service, index, identity):
         raise ValueError('Unsupported tool')
     response = service.get(path, follow_redirects=False)
     response.raise_for_status()
-    return response.json()
+    return validate_result(command, response.json(), identity)
 
 
 def run_turn(question, decide, service, index, identity, max_steps=6):

@@ -1,5 +1,6 @@
 import json
 import os
+from hashlib import sha256
 from pathlib import Path
 from time import monotonic
 from typing import Literal
@@ -26,8 +27,9 @@ def messages(prompt, context):
 
 
 def generate(client, context, trace, planning=False):
+    prompt = PLAN if planning else ANSWER
     payload = dict(model=MODEL, temperature=CONFIG['temperature'], max_tokens=CONFIG['max_tokens'],
-                   messages=messages(PLAN if planning else ANSWER, context),
+                   messages=messages(prompt, context),
                    stream=True, stream_options={'include_usage': True})
     if MODEL == 'qwen-local':
         payload['chat_template_kwargs'] = {'enable_thinking': False}
@@ -42,6 +44,7 @@ def generate(client, context, trace, planning=False):
     for attempt in range(2):
         start = monotonic()
         span = dict(model=MODEL, phase='plan' if planning else 'answer', attempt=attempt,
+                    prompt_version=sha256(prompt.encode()).hexdigest(),
                     context=context, temperature=payload['temperature'], max_tokens=payload['max_tokens'],
                     cost=None, cost_reason='price_unconfigured', state='running')
         trace.append(span)

@@ -46,4 +46,9 @@ QWEN ?= Qwen/Qwen3-0.6B
 
 .PHONY: release-check
 release-check: test
-	$(PY) check_release.py
+	$(PY) check_release.py $(CONFIG)
+
+.PHONY: smoke
+smoke: init
+	docker compose up -d --wait db
+	$(PY) smoke.py

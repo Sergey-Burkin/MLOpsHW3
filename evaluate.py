@@ -97,10 +97,12 @@ def isolated(case):
 if __name__ == '__main__':
     cases = [json.loads(line) for name in sys.argv[1:] for line in Path(name).read_text().splitlines()]
     output = Path('reports') / (app.VERSION + '.jsonl')
-    with output.open('w') as out:
+    pending = output.with_suffix('.partial')
+    with pending.open('w') as out:
         for attempt in (1, 2):
             for case in cases:
                 result = isolated(case)
                 result['attempt'] = attempt
                 print(json.dumps(result, ensure_ascii=False), file=out, flush=True)
                 print(attempt, result['case'], flush=True)
+    pending.replace(output)

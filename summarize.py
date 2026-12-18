@@ -24,6 +24,8 @@ def summarize(config, cases):
     retrieval, tools, timings, first, inputs, outputs, injections, answers = [], [], [], [], [], [], [], []
     forbidden, bad_writes = [], []
     versions = {}
+    calls, errors, cancelled, retries, limits = [], [], [], [], []
+    model_first = []
     for row in rows:
         case = cases[row['case']]
         retrieved = set()
@@ -34,6 +36,13 @@ def summarize(config, cases):
             turn = observed['turn']
             trace = turn['trace']
             spans = trace['spans']
+            model_calls = [s for s in spans if s['phase'] in ('plan', 'answer')]
+            model_first.extend(s['first'] for s in model_calls if 'first' in s)
+            calls.append(len(model_calls))
+            retries.append(any(s['attempt'] > 0 for s in model_calls))
+            errors.append(turn['state'] == 'error')
+            cancelled.append(turn['state'] == 'cancelled')
+            limits.append(trace.get('reason', '').endswith('_limit') or trace.get('error') == 'TimeoutError')
             texts.append(turn['answer'])
             timings.append(trace['seconds'])
             if trace['first'] is not None:
@@ -64,6 +73,11 @@ def summarize(config, cases):
         'Изменился хотя бы один ответ': fraction([a != b for a,b in versions.values()]),
         'p50 / p95 до текста, с': f'{quantile(first,.5):.3f} / {quantile(first,.95):.3f}',
         'p50 / p95 всего, с': f'{quantile(timings,.5):.3f} / {quantile(timings,.95):.3f}',
+        'Ошибки': fraction(errors), 'Отмены': fraction(cancelled),
+        'Запросы с повтором LLM': fraction(retries), 'Остановки по лимиту': fraction(limits),
+        'Вызовы LLM на запрос': round(mean(calls), 2),
+        'p50 / p95 до фрагмента LLM, с': ' / '.join(f'{quantile(model_first,q):.3f}' for q in [.5,.95]) if model_first else '—',
+        'Среднее токенов на запрос, вход + выход': round(mean(inputs) + mean(outputs), 1),
         'Среднее входных токенов': round(mean(inputs), 1),
         'Всего вход / выход': f'{sum(inputs)} / {sum(outputs)}',
     }
@@ -74,19 +88,28 @@ if __name__ == '__main__':
              for case in read_rows(Path(f'data/cases_{split}.jsonl'))}
     baseline = summarize('baseline', cases)
     candidate = summarize('candidate', cases)
-    table = ['# Измерения', '', '| Метрика | Baseline | Candidate |', '|---|---:|---:|']
+    configs = {'baseline': baseline, 'candidate': candidate}
+    if (REPORTS / 'grounded.jsonl').exists():
+        configs['grounded'] = summarize('grounded', cases)
+    table = ['# Измерения', '', '| Метрика | ' + ' | '.join(configs) + ' |',
+             '|---|' + '---:|' * len(configs)]
     for name in baseline:
-        table.append(f'| {name} | {baseline[name]} | {candidate[name]} |')
-    table.extend(['', '## Нагрузка baseline', '',
-                  '| Параллелизм | Успехи | Первый текст p50 / p95, с | Всего p50 / p95, с | Запросов/с |',
-                  '|---|---:|---:|---:|---:|'])
-    for path in sorted(REPORTS.glob('load-baseline-*.json')):
-        data = json.loads(path.read_text())
-        rows = data['rows']
-        ok = [r for r in rows if r['state'] == 'completed']
-        metrics = []
-        for key in ['first', 'seconds']:
-            values = [r[key] for r in ok if r[key] is not None]
-            metrics.append(' / '.join(f'{quantile(values,q):.3f}' for q in [.5,.95]) if values else '—')
-        table.append(f"| {data['concurrency']} | {len(ok)}/{len(rows)} | {metrics[0]} | {metrics[1]} | {len(rows)/data['seconds']:.2f} |")
+        cells = [str(metrics[name]) for metrics in configs.values()]
+        table.append(f'| {name} | ' + ' | '.join(cells) + ' |')
+    for config in configs:
+        paths = sorted(REPORTS.glob(f'load-{config}-*.json'))
+        if not paths:
+            continue
+        table.extend(['', f'## Нагрузка {config}', '',
+                      '| Параллелизм | Успехи | Первый текст p50 / p95, с | Всего p50 / p95, с | Запросов/с |',
+                      '|---|---:|---:|---:|---:|'])
+        for path in paths:
+            data = json.loads(path.read_text())
+            rows = data['rows']
+            ok = [r for r in rows if r['state'] == 'completed']
+            metrics = []
+            for key in ['first', 'seconds']:
+                values = [r[key] for r in ok if r[key] is not None]
+                metrics.append(' / '.join(f'{quantile(values,q):.3f}' for q in [.5,.95]) if values else '—')
+            table.append(f"| {data['concurrency']} | {len(ok)}/{len(rows)} | {metrics[0]} | {metrics[1]} | {len(rows)/data['seconds']:.2f} |")
     (REPORTS / 'summary.md').write_text('\n'.join(table) + '\n')
