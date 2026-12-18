@@ -1,8 +1,54 @@
-# ML Ops · ДЗ 3 · LLM-агент поддержки
+# NimbusDesk — агент поддержки
 
-Основное условие: [ASSIGNMENT.md](ASSIGNMENT.md).
+## Быстрый запуск
 
-Комплект содержит условие, исходные данные, контрольные сценарии, шаблон отчёта и проверку целостности данных. Реализуйте приложение, окружение, автоматические проверки и команды запуска в своём репозитории согласно условию.
+Нужны Docker Compose, uv, Python 3.11 и совместимый с OpenAI Chat Completions сервер с потоковой выдачей и JSON Schema. Профиль проверен на Mac M4 16 ГБ с Docker Desktop. База запускается в контейнере, приложение и сервис инструментов — в двух отдельных процессах Python. Локальный Qdrant хранит коллекции на диске. Клиент и просмотр трасс работают из терминала.
+
+1. В терминале с установленным vLLM запустите `make llm`. По умолчанию это Qwen/Qwen3-0.6B на 127.0.0.1:8000 с именем qwen-local и контекстом 4096. Можно указать `VLLM=/путь/к/vllm QWEN=/путь/к/весам`. На Apple Silicon нужен плагин vllm-metal. Для замеров использованы Python 3.12, vLLM и vllm-metal 0.34.0, MLX 0.32.4, torch 2.14.0. Homebrew не смог скачать nightly torchvision, использована отдельная среда со стабильным torch. Настройка сервера модели выполняется отдельно от окружения приложения.
+2. Во втором терминале откройте корень проекта. Выполните команды ниже. При первом запуске нужны сеть для E5 и образа PostgreSQL и свободные порты 55433, 8081, 8082. Команда init генерирует случайные токены в локальном .env. Для другого сервера задайте LLM_URL (с /v1), LLM_MODEL и при необходимости LLM_API_KEY в окружении. Для внешнего провайдера список моделей может требовать отдельной авторизации.
+
+```bash
+make test
+make up
+make health
+make seed
+.venv/bin/python client.py ask 'Какой сейчас тариф у моей организации?'
+.venv/bin/python client.py list
+```
+
+Команда seed повторяет запуск с проверкой версии корпуса и восстанавливает векторный индекс памяти из PostgreSQL. Выполняйте переключение и переиндексацию между запросами. Остановка через `make down` сохраняет данные. **make clean удаляет том PostgreSQL этого проекта, локальный индекс и базу обращений**, включая историю и память. Сервер модели останавливается отдельно через Ctrl+C.
+
+## Живая демонстрация
+
+```bash
+.venv/bin/python client.py --session a ask 'Можно загрузить файл 800 МиБ на Team?'
+.venv/bin/python client.py --session b ask 'Есть ли проблема с загрузкой у нас?'
+.venv/bin/python client.py remember 'Предпочитаю инструкции для Linux'
+.venv/bin/python client.py --session c ask 'Какую ОС я предпочитаю?'
+.venv/bin/python client.py forget
+.venv/bin/python client.py --session d ask 'Подготовь обращение: поиск не находит файл'
+.venv/bin/python client.py confirm PROPOSAL_ID
+.venv/bin/python client.py confirm PROPOSAL_ID
+.venv/bin/python client.py trace REQUEST_ID
+.venv/bin/python client.py --user alice ask 'Открой T200'
+make up CONFIG=candidate
+.venv/bin/python client.py trace REQUEST_ID
+make up CONFIG=baseline
+.venv/bin/python client.py trace REQUEST_ID
+```
+
+Подставьте идентификатор из события proposal и номер из start. Ожидаемые эффекты — доступный действующий источник, проверка региона по API, память между сессиями, один ticket_id при повторе, отсутствие чужого текста, сохранение исходной версии запроса при откате. Выбор действий зависит от модели. Для проверки обновления документа и потери ответа выполните `make test` и найдите тесты failed_update и lost_response. В тесте обновляется отдельный временный корпус. Для просмотра списка трасс есть GET /traces, деталей — GET /traces/{id}. В /docs доступна схема HTTP. Клиент передаёт Bearer-токен из .env.
+
+## Измерения
+
+```bash
+make eval CONFIG=baseline
+make eval CONFIG=candidate
+make up CONFIG=baseline
+for level in 1 4 8; do make load CONFIG=baseline CONCURRENCY=$level; done
+```
+
+Оценка перезаписывает соответствующий файл reports/*.jsonl. Для каждой попытки выделяется временная схема в БД проекта и отдельная папка. Нагрузка создаёт отдельные диалоги в рабочем стенде. Параметры находятся в config.json, инструкции модели в prompts.py. Подробности эксперимента в reports/experiment.md.
 
 ## Проверка выданных данных
 
@@ -14,11 +60,12 @@ python3 tools/validate_data.py
 
 ## Локальная проверка HTTP-сервиса NimbusDesk
 
-Запустите сервис с токеном тестового пользователя Alice:
+При остановленном основном стенде после make init запустите сервис с токеном тестового пользователя Alice:
 
 ```bash
 export NIMBUSDESK_TOKEN_ALICE="$(openssl rand -hex 32)"
-python3 -m nimbusdesk_service &
+mkdir -p .nimbusdesk
+.venv/bin/python -m nimbusdesk_service &
 ```
 
 В той же оболочке проверьте запрос тарифа:

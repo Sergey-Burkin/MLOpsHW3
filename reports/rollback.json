@@ -1,0 +1,14 @@
+[
+  {
+    "config": "candidate",
+    "original_request": "8100093702bf4ef3b4c0ac93b5549832",
+    "original_version": "baseline",
+    "history_preserved": true
+  },
+  {
+    "config": "baseline",
+    "original_request": "8100093702bf4ef3b4c0ac93b5549832",
+    "original_version": "baseline",
+    "history_preserved": true
+  }
+]
