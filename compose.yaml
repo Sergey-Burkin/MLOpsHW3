@@ -14,5 +14,35 @@ services:
       interval: 2s
       timeout: 2s
       retries: 20
+  domain:
+    profiles: [containers]
+    build: .
+    env_file: .env
+    command: ["python", "-m", "nimbusdesk_service"]
+    environment:
+      BIND_HOST: 0.0.0.0
+    volumes:
+      - service_data:/app/.nimbusdesk
+  agent:
+    profiles: [containers]
+    build: .
+    env_file: .env
+    ports:
+      - "127.0.0.1:8082:8082"
+    environment:
+      CONFIG: ${CONFIG:-baseline}
+      DB_HOST: db
+      DB_PORT: 5432
+      SERVICE_URL: http://domain:8081
+      LLM_URL: ${CONTAINER_LLM_URL:-http://host.docker.internal:8000/v1}
+    volumes:
+      - app_data:/app/.nimbusdesk
+    depends_on:
+      db:
+        condition: service_healthy
+      domain:
+        condition: service_started
 volumes:
   db:
+  app_data:
+  service_data:

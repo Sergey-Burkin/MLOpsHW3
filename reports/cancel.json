@@ -1,0 +1,16 @@
+{
+  "id": "bfb7721b507645e09be8f0dc195739f8",
+  "owner": "alice",
+  "session": "38200eff5323498cbef55a1b0184d091",
+  "request_key": "e31648ace3744eb3a5b0c62d359c0216",
+  "question": "Какой у нас тариф?",
+  "state": "cancelled",
+  "answer": null,
+  "config": "baseline",
+  "trace": {
+    "first": null,
+    "spans": [],
+    "seconds": 0.02005783299682662
+  },
+  "created": "2026-12-18T17:42:14.752786+00:00"
+}

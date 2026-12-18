@@ -43,3 +43,7 @@ llm:
 
 VLLM ?= vllm
 QWEN ?= Qwen/Qwen3-0.6B
+
+.PHONY: release-check
+release-check: test
+	$(PY) check_release.py

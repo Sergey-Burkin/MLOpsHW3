@@ -1,0 +1,7 @@
+*
+!*.py
+!config.json
+!pyproject.toml
+!uv.lock
+!data/
+!data/**
