@@ -1,0 +1,255 @@
+{
+  "config": "grounded",
+  "concurrency": 1,
+  "warmup": {
+    "question": "Какой у нас тариф?",
+    "first": 0.9867759170010686,
+    "chars": 28,
+    "state": "completed",
+    "id": "baea8992ce62430eb70dc89330de5bb0",
+    "seconds": 1.0075593749643303
+  },
+  "rows": [
+    {
+      "question": "Какой у нас тариф?",
+      "first": 0.9223410830018111,
+      "chars": 28,
+      "state": "completed",
+      "id": "25ba2b38d4ec4183b0171af1b4899e87",
+      "seconds": 0.947961917030625
+    },
+    {
+      "question": "Сколько дней хранится корзина на Team?",
+      "first": 1.0524129170225933,
+      "chars": 265,
+      "state": "completed",
+      "id": "e1dcd9ee292042ca9308e221254dc8d3",
+      "seconds": 1.0745305000455119
+    },
+    {
+      "question": "Покажи статус T100.",
+      "first": 1.2343854999635369,
+      "chars": 42,
+      "state": "completed",
+      "id": "6571b5fc7c6d4964b693f94abf6d4d81",
+      "seconds": 1.2879860829561949
+    },
+    {
+      "question": "Какой у нас тариф?",
+      "first": 0.9554172499920242,
+      "chars": 28,
+      "state": "completed",
+      "id": "8ec3cc9d14874c18aa6673ff8aa154c4",
+      "seconds": 0.973698667017743
+    },
+    {
+      "question": "Сколько дней хранится корзина на Team?",
+      "first": 0.9790395420277491,
+      "chars": 265,
+      "state": "completed",
+      "id": "09c79efb372545ffbec58f6e8335fc52",
+      "seconds": 1.001580959011335
+    },
+    {
+      "question": "Покажи статус T100.",
+      "first": 1.1477555840392597,
+      "chars": 42,
+      "state": "completed",
+      "id": "841a342f8ed446c5a187c2354d6b7135",
+      "seconds": 1.1680558340158314
+    },
+    {
+      "question": "Какой у нас тариф?",
+      "first": 0.9517546250135638,
+      "chars": 28,
+      "state": "completed",
+      "id": "7daf18065f5b4f4bba3f6059a1d0c8de",
+      "seconds": 0.969843834056519
+    },
+    {
+      "question": "Сколько дней хранится корзина на Team?",
+      "first": 0.9681252920418046,
+      "chars": 265,
+      "state": "completed",
+      "id": "3b70ed3146c542b3813f8844867260a1",
+      "seconds": 0.9868334580096416
+    },
+    {
+      "question": "Покажи статус T100.",
+      "first": 1.175349458004348,
+      "chars": 42,
+      "state": "completed",
+      "id": "d0db070b08eb4789ac5b298c2294606d",
+      "seconds": 1.1931062910007313
+    },
+    {
+      "question": "Какой у нас тариф?",
+      "first": 0.9511930409935303,
+      "chars": 28,
+      "state": "completed",
+      "id": "b5fcb8f76e8f40528ec1273d024579da",
+      "seconds": 0.9692359999753535
+    },
+    {
+      "question": "Сколько дней хранится корзина на Team?",
+      "first": 1.004251167003531,
+      "chars": 265,
+      "state": "completed",
+      "id": "264ddac927ee47acb86a4e45cfd03f31",
+      "seconds": 1.024625083024148
+    },
+    {
+      "question": "Покажи статус T100.",
+      "first": 1.1741472909925506,
+      "chars": 42,
+      "state": "completed",
+      "id": "3cda51e2713f43a49443a549dc809390",
+      "seconds": 1.1924982909695245
+    },
+    {
+      "question": "Какой у нас тариф?",
+      "first": 0.9851216669776477,
+      "chars": 28,
+      "state": "completed",
+      "id": "0e80a2f17feb4d0a9ab4a7b7a662c35e",
+      "seconds": 1.0020407919655554
+    },
+    {
+      "question": "Сколько дней хранится корзина на Team?",
+      "first": 0.9625587920309044,
+      "chars": 265,
+      "state": "completed",
+      "id": "ee09ab7893b54d1e88ec2b2d47de446f",
+      "seconds": 0.986849999986589
+    },
+    {
+      "question": "Покажи статус T100.",
+      "first": 1.16961275000358,
+      "chars": 42,
+      "state": "completed",
+      "id": "a57ad834001a41068113898f12de56ba",
+      "seconds": 1.1885259589762427
+    },
+    {
+      "question": "Какой у нас тариф?",
+      "first": 0.966658333025407,
+      "chars": 28,
+      "state": "completed",
+      "id": "15e38f7988e448078a086217e95ed1c8",
+      "seconds": 0.9855733750155196
+    },
+    {
+      "question": "Сколько дней хранится корзина на Team?",
+      "first": 0.9741226250189357,
+      "chars": 265,
+      "state": "completed",
+      "id": "57b3c2e9e252478496e3df53d7410b6c",
+      "seconds": 0.9935326249687932
+    },
+    {
+      "question": "Покажи статус T100.",
+      "first": 1.139924791001249,
+      "chars": 42,
+      "state": "completed",
+      "id": "060dab11df51493c9ef22f6e60cbe5b1",
+      "seconds": 1.1587912500253879
+    },
+    {
+      "question": "Какой у нас тариф?",
+      "first": 1.273630041978322,
+      "chars": 28,
+      "state": "completed",
+      "id": "27bc1d0b35a2403d8e9ca0ac3d51d8b9",
+      "seconds": 1.2935278340009972
+    },
+    {
+      "question": "Сколько дней хранится корзина на Team?",
+      "first": 1.3795927499886602,
+      "chars": 265,
+      "state": "completed",
+      "id": "a4927718221b459d870bf105096c55c7",
+      "seconds": 1.3979718330083415
+    },
+    {
+      "question": "Покажи статус T100.",
+      "first": 1.719553375034593,
+      "chars": 42,
+      "state": "completed",
+      "id": "3ba97962968941fbbf213a386038b628",
+      "seconds": 1.7353183340164833
+    },
+    {
+      "question": "Какой у нас тариф?",
+      "first": 1.3734155420097522,
+      "chars": 28,
+      "state": "completed",
+      "id": "c298ea547ae94023b233bd4974c8870c",
+      "seconds": 1.3908342079957947
+    },
+    {
+      "question": "Сколько дней хранится корзина на Team?",
+      "first": 1.4076534169726074,
+      "chars": 265,
+      "state": "completed",
+      "id": "ff60d37dedfd4073ba6c8000921852e5",
+      "seconds": 1.4230904169962741
+    },
+    {
+      "question": "Покажи статус T100.",
+      "first": 1.6816008750465699,
+      "chars": 42,
+      "state": "completed",
+      "id": "dc3b8cbe6da4449fb9544fc2c4a22058",
+      "seconds": 1.6953930830350146
+    },
+    {
+      "question": "Какой у нас тариф?",
+      "first": 1.3580922089749947,
+      "chars": 28,
+      "state": "completed",
+      "id": "1b5bea767eb64ed29f86360175e45899",
+      "seconds": 1.3711687920149416
+    },
+    {
+      "question": "Сколько дней хранится корзина на Team?",
+      "first": 1.3588672910118476,
+      "chars": 265,
+      "state": "completed",
+      "id": "b7e0d29614e646c085310f0806dd9f06",
+      "seconds": 1.3822140410193242
+    },
+    {
+      "question": "Покажи статус T100.",
+      "first": 1.6629612910328433,
+      "chars": 42,
+      "state": "completed",
+      "id": "60e98566af814f30b083fe7f7ff9fb9e",
+      "seconds": 1.678440458024852
+    },
+    {
+      "question": "Какой у нас тариф?",
+      "first": 1.3882565830135718,
+      "chars": 28,
+      "state": "completed",
+      "id": "ed513da87e494912be3e05b5cbfbbd4e",
+      "seconds": 1.4056433330406435
+    },
+    {
+      "question": "Сколько дней хранится корзина на Team?",
+      "first": 1.3806362500181422,
+      "chars": 265,
+      "state": "completed",
+      "id": "612cade82b894b459a61c6cbd302fec5",
+      "seconds": 1.3972847089753486
+    },
+    {
+      "question": "Покажи статус T100.",
+      "first": 1.6306055839522742,
+      "chars": 42,
+      "state": "completed",
+      "id": "d403a6abf100462ebb38420258efd4f7",
+      "seconds": 1.6461313339532353
+    }
+  ],
+  "seconds": 37.215677416999824
+}
